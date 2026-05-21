@@ -23,20 +23,30 @@ h2 {
   border-bottom: solid gray 1px;
   padding-top: 20px;
 }
-h1{
-color: white;
+h1 {
+  color: white;
 }
 main {
   display: grid;
+  grid-template-areas:
+    "h h h"
+    "n n n"
+    "ar ar as"
+    "f f f";
   width: 1200px, 80%;
   margin: auto;
   background-color: black;
 }
 article {
+    display: grid;
   padding: 5px;
+  grid-area: ar;
+    grid-template-areas: none;
+
 }
 aside {
   padding: 5px;
+  grid-area: as;
 }
 aside p {
   text-align: left;
@@ -46,18 +56,57 @@ img {
   padding: 5px;
   border: solid gray 1px;
   border-radius: 10px;
+
 }
 div {
   gap: 10px;
 }
 nav {
-background-color: darkblue ;
+  background-color: darkblue;
+  grid-area: n;
 }
-nav li{
-text-decoration: none;
-text-align: center;
+nav li {
+  list-style: none;
+  text-align: center;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
 }
-nav a{
-color: white;
-text-decoration: none;
+nav li:hover {
+  background-color: black;
+}
+
+nav ul {
+  display: grid;
+  grid-template-columns: 100px 100px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+header {
+  grid-area: h;
+}
+footer {
+  grid-area: f;
+  color: white;
+  text-align: center;
+}
+@media screen and (max-width:600px) {
+    main{
+        display: grid;
+        grid-template-areas: 
+        "h"
+        "n"
+        "ar"
+        "as"
+        "f";
+    }
+    nav ul{
+        display: grid;
+        grid-template-columns: 1fr;
+
+    }
 }
