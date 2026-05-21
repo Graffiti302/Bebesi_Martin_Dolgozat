@@ -27,22 +27,22 @@ h1 {
   color: white;
 }
 main {
+  max-width: 1200px;
+  max-width: 80%;
   display: grid;
   grid-template-areas:
     "h h h"
     "n n n"
     "ar ar as"
     "f f f";
-  width: 1200px, 80%;
   margin: auto;
   background-color: black;
 }
 article {
-    display: grid;
+  display: grid;
   padding: 5px;
   grid-area: ar;
-    grid-template-areas: none;
-
+  grid-template-areas: none;
 }
 aside {
   padding: 5px;
@@ -51,18 +51,18 @@ aside {
 aside p {
   text-align: left;
 }
+aside h3 {
+  margin-top: 20px;
+}
+
 img {
   max-width: 100%;
   padding: 5px;
   border: solid gray 1px;
   border-radius: 10px;
-
-}
-div {
-  gap: 10px;
 }
 nav {
-  background-color: darkblue;
+  background-color: blue;
   grid-area: n;
 }
 nav li {
@@ -94,19 +94,33 @@ footer {
   color: white;
   text-align: center;
 }
-@media screen and (max-width:600px) {
-    main{
-        display: grid;
-        grid-template-areas: 
-        "h"
-        "n"
-        "ar"
-        "as"
-        "f";
-    }
-    nav ul{
-        display: grid;
-        grid-template-columns: 1fr;
+section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px;
+}
+div {
+  background-color: gray;
+  border-radius: 10px;
+  padding: 3px;
+}
 
-    }
+@media screen and (max-width: 600px) {
+  main {
+    display: grid;
+    grid-template-areas:
+      "h"
+      "n"
+      "ar"
+      "as"
+      "f";
+  }
+  nav ul {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  p{
+    font-size: calc(10px + 2vw);
+  }
 }
